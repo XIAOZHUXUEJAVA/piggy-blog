@@ -1,3 +1,5 @@
+import { attachCareerTraceMotion } from './careerTraceMotion';
+
 /** Progressive enhancement: server-rendered career content stays readable without JavaScript. */
 export function attachCareerMotion(root) {
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -173,6 +175,7 @@ export function attachCareerMotion(root) {
 
   configure();
   if (searchControl) searchControl.hidden = false;
+  const detachTraceMotion = attachCareerTraceMotion(root, preference);
   search?.addEventListener('input', filterTrace);
   // Start narrow timelines at the recent chapters instead of mostly empty early tracks.
   const rulerScroll = root.querySelector('[data-career-ruler-scroll]');
@@ -186,6 +189,7 @@ export function attachCareerMotion(root) {
   resizeObserver?.observe(root);
 
   return () => {
+    detachTraceMotion();
     search?.removeEventListener('input', filterTrace);
     observer?.disconnect();
     resizeObserver?.disconnect();

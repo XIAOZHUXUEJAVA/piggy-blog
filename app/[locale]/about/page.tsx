@@ -16,7 +16,7 @@ export default async function Page() {
 
   return (
     <div className={styles.page}>
-      <PageHeader className="mb-12 pl-7 max-md:pl-0" path="~/about" title={t('title')} />
+      <PageHeader className="mb-12" path="~/about" title={t('title')} />
       <AboutProfile author={mainContent} postCount={postCount} />
     </div>
   );

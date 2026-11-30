@@ -272,6 +272,13 @@
     }
   },
   "CareerProcess": {
+    "pause": "Pause autoplay",
+    "resume": "Resume autoplay",
+    "shipped": "The next chapter is still ahead",
+    "commitDetails": "Latest commit",
+    "commit": "Commit",
+    "date": "Date",
+    "branch": "Branch",
     "search": "Search commits",
     "empty": "No matching commits",
     "scene": {

@@ -11,7 +11,7 @@ export default function RecentPosts({ posts }: { posts: CoreContent<Blog>[] }) {
   return (
     <section aria-labelledby="recent-posts-title">
       <header className={styles.sectionHeading}>
-        <h1 id="recent-posts-title">{t('recentPosts')}</h1>
+        <h2 id="recent-posts-title">{t('recentPosts')}</h2>
         <Link href="/archive" className={styles.archiveLink}>
           {t('discoverAllPosts')} <span aria-hidden="true">→</span>
         </Link>

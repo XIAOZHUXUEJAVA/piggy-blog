@@ -144,25 +144,24 @@ export default function ModernListLayout({
 
   return (
     <div className="archive-page">
+      <PageHeader className="border-b border-gray-200 pb-6" path={path} title={title || t('title')}>
+        <label className="relative block w-full">
+          <span className="sr-only">{t('searchLabel')}</span>
+          <Search
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
+            aria-hidden="true"
+          />
+          <input
+            aria-label={t('searchLabel')}
+            type="search"
+            value={searchValue}
+            onChange={(event) => setSearchValue(event.target.value)}
+            placeholder={t('searchPlaceholder')}
+            className="h-10 w-full rounded-lg border border-paper-line bg-paper-solid pl-9 pr-3 text-sm text-paper-ink transition placeholder:text-paper-muted focus:border-paper-accent"
+          />
+        </label>
+      </PageHeader>
       <div className="archive-shell p-4 sm:p-7 lg:p-9">
-        <PageHeader className="border-b border-gray-200 pb-6" path={path} title={title || t('title')}>
-          <label className="relative block w-full">
-            <span className="sr-only">{t('searchLabel')}</span>
-            <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
-              aria-hidden="true"
-            />
-            <input
-              aria-label={t('searchLabel')}
-              type="search"
-              value={searchValue}
-              onChange={(event) => setSearchValue(event.target.value)}
-              placeholder={t('searchPlaceholder')}
-              className="h-10 w-full rounded-lg border border-paper-line bg-paper-solid pl-9 pr-3 text-sm text-paper-ink transition placeholder:text-paper-muted focus:border-paper-accent"
-            />
-          </label>
-        </PageHeader>
-
         <section className="border-b border-gray-200 py-5" aria-labelledby="archive-tags-heading">
           <div className="mb-3 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">

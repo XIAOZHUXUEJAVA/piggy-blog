@@ -107,7 +107,7 @@ function drawPaper(canvas: HTMLCanvasElement, fiberCanvas: HTMLCanvasElement) {
     context.fill();
   }
 
-  const fiberCount = Math.round((width * height) / (mobile ? 4300 : 3600));
+  const fiberCount = Math.round((width * height) / (mobile ? 6200 : 5200));
   const clusters = Array.from({ length: mobile ? 3 : 7 }, () => ({
     x: random() * width,
     y: random() * height,
@@ -158,7 +158,7 @@ function drawPaper(canvas: HTMLCanvasElement, fiberCanvas: HTMLCanvasElement) {
     };
     fibers.push(fiber);
 
-    if (random() < 0.2) {
+    if (random() < 0.14) {
       fibers.push({
         ...fiber,
         points: [

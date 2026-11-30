@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { HyperText } from '@/components/ui/hyper-text';
 import type { Project, ProjectLocale } from '@/data/projectsData';
 import ProjectMeta, { ProjectIcon } from './ProjectMeta';
 import styles from './ProjectsPage.module.css';
@@ -22,7 +23,7 @@ export default async function ProjectsList({ projects, locale }: ProjectsListPro
               <ProjectIcon icon={project.icon} />
               <h2 className={styles.title}>
                 <Link href={`/projects/${project.slug}`}>
-                  {project.title[locale]}
+                  <HyperText startOnView>{project.title[locale]}</HyperText>
                   <ArrowUpRight size={17} strokeWidth={1.6} aria-hidden="true" />
                 </Link>
               </h2>

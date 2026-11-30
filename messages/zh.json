@@ -272,6 +272,13 @@
     }
   },
   "CareerProcess": {
+    "pause": "暂停自动播放",
+    "resume": "继续自动播放",
+    "shipped": "下一段经历，继续向前",
+    "commitDetails": "最新提交",
+    "commit": "提交",
+    "date": "时间",
+    "branch": "分支",
     "search": "搜索提交轨迹",
     "empty": "没有匹配的提交",
     "scene": {
