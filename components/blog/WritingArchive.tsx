@@ -1,10 +1,11 @@
 'use client';
 
-import { Fragment } from 'react';
+import { Fragment, useState } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
 import type { CoreContent } from 'pliny/utils/contentlayer';
 import type { Blog } from 'contentlayer/generated';
 import { Link } from '@/i18n/navigation';
+import { TypingAnimation } from '@/components/ui/typing-animation';
 import { useArchiveFilter } from './ArchiveFilterContext';
 import RandomArchivePost from './RandomArchivePost';
 import styles from './WritingArchive.module.css';
@@ -15,6 +16,8 @@ export default function WritingArchive({ posts }: { posts: CoreContent<Blog>[] }
   const t = useTranslations('WritingArchive');
   const format = useFormatter();
   const { activeMonth, toggleMonth } = useArchiveFilter();
+  const [calendarReady, setCalendarReady] = useState(false);
+  const [totalsReady, setTotalsReady] = useState(false);
   if (!posts.length) return null;
 
   // The archive supplies all published posts in descending publication order.
@@ -58,10 +61,12 @@ export default function WritingArchive({ posts }: { posts: CoreContent<Blog>[] }
           <span className="sr-only">{t('activity')}</span>
           <code className={styles.command} aria-hidden="true">
             <span>$ </span>
-            {`git log --since=${firstYear} | cal --head`}
+            <TypingAnimation duration={60} delay={250} onComplete={() => setCalendarReady(true)}>
+              {`git log --since=${firstYear} | cal --head`}
+            </TypingAnimation>
           </code>
         </caption>
-        <thead>
+        <thead className={styles.commandOutput} data-ready={calendarReady} aria-hidden={!calendarReady}>
           <tr>
             <th scope="col">
               <span className="sr-only">{t('year')}</span>
@@ -74,7 +79,7 @@ export default function WritingArchive({ posts }: { posts: CoreContent<Blog>[] }
             <th scope="col">{t('sum')}</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody className={styles.commandOutput} data-ready={calendarReady} aria-hidden={!calendarReady}>
           {years.map(({ year, counts, total }) => (
             <tr key={year}>
               <th scope="row">{year}</th>
@@ -115,60 +120,65 @@ export default function WritingArchive({ posts }: { posts: CoreContent<Blog>[] }
         </tbody>
       </table>
       <code className={styles.command}>
-        <span>$ </span>wc -w ~/blog/*.md
+        <span>$ </span>
+        <TypingAnimation duration={60} delay={250} onComplete={() => setTotalsReady(true)}>
+          {'wc -w ~/blog/*.md'}
+        </TypingAnimation>
       </code>
-      <dl className={styles.totals}>
-        <div>
-          <dt>{t('articles')}</dt>
-          <dd>{format.number(posts.length)}</dd>
-        </div>
-        <div>
-          <dt>{t('words')}</dt>
-          <dd>≈{format.number(totalWords)}</dd>
-        </div>
-        <div>
-          <dt>{t('average')}</dt>
-          <dd>≈{format.number(Math.round(totalWords / posts.length))}</dd>
-        </div>
-      </dl>
-      <dl className={styles.records}>
-        <div>
-          <dt>{t('peak')}</dt>
-          <dd>
-            {peakMonths.map(({ key, year, month, display }, index) => {
-              const active = activeMonth === key;
-              const monthLabel = format.dateTime(new Date(Date.UTC(year, month, 1)), {
-                year: 'numeric',
-                month: 'long',
-                timeZone: 'UTC',
-              });
+      <div className={styles.commandOutput} data-ready={totalsReady} aria-hidden={!totalsReady}>
+        <dl className={styles.totals}>
+          <div>
+            <dt>{t('articles')}</dt>
+            <dd>{format.number(posts.length)}</dd>
+          </div>
+          <div>
+            <dt>{t('words')}</dt>
+            <dd>≈{format.number(totalWords)}</dd>
+          </div>
+          <div>
+            <dt>{t('average')}</dt>
+            <dd>≈{format.number(Math.round(totalWords / posts.length))}</dd>
+          </div>
+        </dl>
+        <dl className={styles.records}>
+          <div>
+            <dt>{t('peak')}</dt>
+            <dd>
+              {peakMonths.map(({ key, year, month, display }, index) => {
+                const active = activeMonth === key;
+                const monthLabel = format.dateTime(new Date(Date.UTC(year, month, 1)), {
+                  year: 'numeric',
+                  month: 'long',
+                  timeZone: 'UTC',
+                });
 
-              return (
-                <Fragment key={key}>
-                  {index > 0 && ' · '}
-                  <button
-                    type="button"
-                    className={styles.monthLink}
-                    aria-pressed={active}
-                    aria-label={t('filterByMonth', { month: monthLabel, count: peak })}
-                    onClick={() => toggleMonth(key)}
-                  >
-                    {display}
-                  </button>
-                </Fragment>
-              );
-            })}
-            <small>{t('perMonth', { count: peak })}</small>
-          </dd>
-        </div>
-        <div>
-          <dt>{t('longest')}</dt>
-          <dd>
-            <Link href={`/blog/${longest.slug}`}>{longest.title}</Link>
-            <small>{t('approxWords', { count: longest.readingTime.words })}</small>
-          </dd>
-        </div>
-      </dl>
+                return (
+                  <Fragment key={key}>
+                    {index > 0 && ' · '}
+                    <button
+                      type="button"
+                      className={styles.monthLink}
+                      aria-pressed={active}
+                      aria-label={t('filterByMonth', { month: monthLabel, count: peak })}
+                      onClick={() => toggleMonth(key)}
+                    >
+                      {display}
+                    </button>
+                  </Fragment>
+                );
+              })}
+              <small>{t('perMonth', { count: peak })}</small>
+            </dd>
+          </div>
+          <div>
+            <dt>{t('longest')}</dt>
+            <dd>
+              <Link href={`/blog/${longest.slug}`}>{longest.title}</Link>
+              <small>{t('approxWords', { count: longest.readingTime.words })}</small>
+            </dd>
+          </div>
+        </dl>
+      </div>
       <RandomArchivePost posts={posts.map(({ slug, title, date }) => ({ slug, title, date }))} />
     </aside>
   );

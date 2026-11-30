@@ -4,7 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import type { CoreContent } from 'pliny/utils/contentlayer';
 import type { Authors } from 'contentlayer/generated';
 import { Link } from '@/i18n/navigation';
-import { LocalTime, TerminalCommand } from './AboutTerminalLive';
+import { FastfetchTerminal, LocalTime, TerminalCommand } from './AboutTerminalLive';
 import styles from './AboutPage.module.css';
 import AboutMotion from './AboutMotion';
 import AboutShowcase from './AboutShowcase';
@@ -24,19 +24,6 @@ const ASCII_PIG = String.raw`       ,--.      ,--.
 interface AboutProfileProps {
   author: CoreContent<Authors>;
   postCount: number;
-}
-
-function Prompt({ command }: { command: string }) {
-  return (
-    <p className={styles.prompt} aria-hidden="true">
-      <span className={styles.user}>piggy</span>
-      <span className={styles.at}>@</span>
-      <span className={styles.host}>blog</span>
-      <span className={styles.path}>~/about</span>
-      <span className={styles.dollar}>$</span>
-      <span className={styles.command}>{command}</span>
-    </p>
-  );
 }
 
 export default async function AboutProfile({ author, postCount }: AboutProfileProps) {
@@ -119,9 +106,7 @@ export default async function AboutProfile({ author, postCount }: AboutProfilePr
               </Link>
             </aside>
 
-            <div className={styles.terminal}>
-              <Prompt command="fastfetch" />
-
+            <FastfetchTerminal>
               <div className={styles.fetchRow}>
                 <div className={styles.fetchMain}>
                   <div className={styles.identity}>
@@ -155,7 +140,7 @@ export default async function AboutProfile({ author, postCount }: AboutProfilePr
               </div>
 
               <TerminalCommand />
-            </div>
+            </FastfetchTerminal>
           </div>
         </div>
         <div className={styles.windowCaption}>

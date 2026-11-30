@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { Shuffle } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
+import { TypingAnimation } from '@/components/ui/typing-animation';
 import styles from './WritingArchive.module.css';
 
 interface Props {
@@ -14,6 +15,7 @@ export default function RandomArchivePost({ posts }: Props) {
   const t = useTranslations('WritingArchive');
   const format = useFormatter();
   const [index, setIndex] = useState(0);
+  const [outputReady, setOutputReady] = useState(false);
   const post = posts[index];
 
   useEffect(() => {
@@ -31,17 +33,26 @@ export default function RandomArchivePost({ posts }: Props) {
         <h3>
           <span className="sr-only">{t('random')}</span>
           <code className={styles.command} aria-hidden="true">
-            <span>$ </span>shuf -n 1 ~/blog
+            <span>$ </span>
+            <TypingAnimation duration={60} delay={250} onComplete={() => setOutputReady(true)}>
+              {'shuf -n 1 ~/blog'}
+            </TypingAnimation>
           </code>
         </h3>
         {posts.length > 1 && (
-          <button type="button" onClick={draw}>
+          <button type="button" onClick={draw} disabled={!outputReady}>
             <Shuffle size={13} aria-hidden="true" />
             {t('shuffle')}
           </button>
         )}
       </div>
-      <div aria-live="polite" aria-atomic="true">
+      <div
+        className={styles.commandOutput}
+        data-ready={outputReady}
+        aria-hidden={!outputReady}
+        aria-live="polite"
+        aria-atomic="true"
+      >
         <Link href={`/blog/${post.slug}`} className={styles.pickedTitle}>
           {post.title}
         </Link>

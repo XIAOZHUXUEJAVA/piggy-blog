@@ -1,9 +1,10 @@
 'use client';
 
-import { useContext, useEffect, useId, useRef, useState, type FormEvent } from 'react';
+import { useContext, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { Clock3 } from 'lucide-react';
 import { lifeClock } from '@/utils/lifeClock';
+import { TypingAnimation } from '@/components/ui/typing-animation';
 import { AboutExploreContext } from './AboutMotion';
 import styles from './AboutPage.module.css';
 
@@ -13,6 +14,30 @@ const clockFormat = new Intl.DateTimeFormat('en-GB', {
   minute: '2-digit',
   hourCycle: 'h23',
 });
+
+export function FastfetchTerminal({ children }: { children: ReactNode }) {
+  const [outputReady, setOutputReady] = useState(false);
+
+  return (
+    <div className={styles.terminal}>
+      <p className={styles.prompt} aria-hidden="true">
+        <span className={styles.user}>piggy</span>
+        <span className={styles.at}>@</span>
+        <span className={styles.host}>blog</span>
+        <span className={styles.path}>~/about</span>
+        <span className={styles.dollar}>$</span>
+        <span className={styles.command}>
+          <TypingAnimation duration={90} delay={250} onComplete={() => setOutputReady(true)}>
+            fastfetch
+          </TypingAnimation>
+        </span>
+      </p>
+      <div className={styles.fetchOutput} data-ready={outputReady} aria-hidden={!outputReady}>
+        {children}
+      </div>
+    </div>
+  );
+}
 
 export function TerminalCommand() {
   const t = useTranslations('AboutProfile');

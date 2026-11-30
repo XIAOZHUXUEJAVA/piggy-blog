@@ -2,6 +2,7 @@
 
 import { ReactNode } from 'react';
 import { RoughNotation } from 'react-rough-notation';
+import { TypingAnimation } from './typing-animation';
 import styles from './PageHeader.module.css';
 
 interface Props {
@@ -25,7 +26,9 @@ export default function PageHeader({ path, title, className, children }: Props) 
             padding={[0, 0, 4, 0]}
             animationDuration={600}
           >
-            {path}
+            <TypingAnimation key={path} delay={250} duration={100}>
+              {path}
+            </TypingAnimation>
           </RoughNotation>
         </p>
         {children ? <div className={styles.aside}>{children}</div> : null}

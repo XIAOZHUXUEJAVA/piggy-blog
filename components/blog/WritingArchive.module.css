@@ -48,9 +48,42 @@
   overflow-wrap: anywhere;
 }
 
-.command > span {
+.command > span:first-child {
   color: var(--paper-accent-hover);
   font-weight: 600;
+}
+
+/* Reserve the output's space while its command types, then ease it into view. */
+.commandOutput {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition:
+    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1) 100ms,
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1) 100ms,
+    visibility 0s;
+}
+
+.commandOutput[data-ready='true'] {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.heatmap tbody.commandOutput {
+  transition-delay: 160ms, 160ms, 0s;
+}
+
+.pickHeading button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .commandOutput {
+    transform: none;
+    transition: none;
+  }
 }
 
 .heatmap caption {

@@ -8,29 +8,42 @@ export function TypingAnimation({
   children,
   duration = 100,
   delay = 0,
+  onComplete,
 }: {
   children: string;
   duration?: number;
   delay?: number;
+  onComplete?: () => void;
 }) {
   const elementRef = useRef<HTMLSpanElement>(null);
   const [displayedText, setDisplayedText] = useState('');
+  const onCompleteRef = useRef(onComplete);
+
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const letters = Array.from(children);
     let timeout: ReturnType<typeof setTimeout>;
     let index = 0;
+    let completed = false;
 
     const finish = () => {
       clearTimeout(timeout);
       setDisplayedText(children);
+      if (!completed) {
+        completed = true;
+        onCompleteRef.current?.();
+      }
     };
     const typeNext = () => {
       if (preference.matches) return finish();
       index += 1;
       setDisplayedText(letters.slice(0, index).join(''));
       if (index < letters.length) timeout = setTimeout(typeNext, Math.max(0, duration));
+      else finish();
     };
 
     setDisplayedText('');
