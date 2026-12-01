@@ -9,12 +9,12 @@ import styles from '@/components/homepage/PaperSurface.module.css';
 
 export default function Home({ posts, author }: { posts: CoreContent<Blog>[]; author?: CoreContent<Authors> }) {
   const featuredPosts = featuredPostSlugs.flatMap((slug) => posts.filter((post) => post.slug === slug));
-  const topicCount = new Set(posts.flatMap((post) => post.tags.map((tag) => slugify(tag)))).size;
+  const topics = [...new Set(posts.flatMap((post) => post.tags.map((tag) => slugify(tag))))].sort();
 
   return (
     <div className={styles.paper}>
-      <HomeIntro author={author} postCount={posts.length} topicCount={topicCount} />
-      <RecentPosts posts={posts.slice(0, 5)} />
+      <HomeIntro author={author} postCount={posts.length} topicCount={topics.length} />
+      <RecentPosts posts={posts} topics={topics} />
       <FeaturedPosts posts={featuredPosts} />
       <footer className={styles.homeFooter}>
         <p>© {siteMetadata.author} · PiggyBlog</p>

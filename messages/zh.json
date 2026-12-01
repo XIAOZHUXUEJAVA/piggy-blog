@@ -47,6 +47,8 @@
     "topicsCount": "{count} 个话题",
     "updatedDaily": "每日更新",
     "recentPosts": "近期文章",
+    "browseTopics": "按主题浏览",
+    "noTopicsFound": "还没有标签。",
     "articleLabel": "文章",
     "discoverAllPosts": "查看全部文章",
     "articlesCount": "{count} 篇文章",

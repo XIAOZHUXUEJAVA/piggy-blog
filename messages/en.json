@@ -47,6 +47,8 @@
     "topicsCount": "{count, plural, one {# Topic} other {# Topics}}",
     "updatedDaily": "Updated Daily",
     "recentPosts": "Recent Posts",
+    "browseTopics": "Browse by topic",
+    "noTopicsFound": "No tags found.",
     "articleLabel": "Article",
     "discoverAllPosts": "Discover All Posts",
     "articlesCount": "{count, plural, one {# Article} other {# Articles}}",
