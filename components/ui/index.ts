@@ -3,7 +3,6 @@ import Link from './Link';
 import Image from './Image';
 import Twemoji from './Twemoji';
 import Comments from './Comments';
-import BrandIcon from './BrandIcon';
 import PageTitle from './PageTitle';
 import PageHeader from './PageHeader';
 import TableWrapper from './TableWrapper';
@@ -16,7 +15,6 @@ export {
   Image,
   Twemoji,
   Comments,
-  BrandIcon,
   PageTitle,
   PageHeader,
   components,
